@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimbert Ludovice | BSIT Digital Portfolio</title>
+<meta name="description" content="Digital Portfolio of Gimbert B. Ludovice — BSIT Student specializing in Mobile and Website Development at Trimex Colleges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070709;
+  --bg-elevated:#0f0f13;
+  --surface:rgba(16,16,21,0.78);
+  --surface-strong:rgba(14,14,18,0.92);
+  --border:rgba(255,255,255,0.09);
+  --border-red:rgba(225,29,46,0.42);
+  --red:#e11d2e;
+  --red-bright:#ff4d5a;
+  --red-hover:#ff2d40;
+  --red-deep:#8f0f1b;
+  --red-soft:rgba(225,29,46,0.12);
+  --text:#f5f5f7;
+  --text-sec:#b0b0ba;
+  --text-muted:#7a7a86;
+  --shadow-lg:0 28px 70px rgba(0,0,0,0.65);
+  --shadow-red:0 12px 36px rgba(225,29,46,0.28);
+  --transition:.32s cubic-bezier(.22,1,.36,1);
+  --p:0;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px;background:var(--bg)}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button,input,textarea{font-family:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px}
+
+/* AMBIENT BACKGROUND */
+.bg-ambient{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.bg-ambient::before{
+  content:'';
+  position:absolute;
+  width:780px;
+  height:780px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(225,29,46,0.14) 0%,transparent 68%);
+  top:-260px;
+  right:-180px;
+}
+.bg-ambient::after{
+  content:'';
+  position:absolute;
+  width:640px;
+  height:640px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(143,15,27,0.16) 0%,transparent 70%);
+  bottom:-220px;
+  left:-180px;
+}
+.grid-lines{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at center,#000 35%,transparent 95%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 95%);
+}
+
+/* FIXED HALF-BODY PORTRAIT: Hero -> Transparent Scroll Background */
+.portrait-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.portrait-glow{
+  position:absolute;
+  right:clamp(2%,6vw,10%);
+  bottom:4%;
+  width:min(48vw,580px);
+  height:min(82vh,760px);
+  background:radial-gradient(ellipse at 50% 45%,rgba(225,29,46,0.34) 0%,rgba(143,15,27,0.12) 48%,transparent 74%);
+  opacity:calc(1 - var(--p) * 0.55);
+  filter:blur(24px);
+  will-change:opacity;
+}
+.portrait-frame{
+  position:absolute;
+  right:clamp(1%,5vw,8%);
+  bottom:0;
+  width:min(46vw,560px);
+  height:min(92vh,860px);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  transform:translate3d(calc(var(--p) * -6vw),calc(var(--p) * 2.5vh),0) scale(calc(1 + var(--p) * 0.08));
+  transform-origin:center bottom;
+  will-change:transform;
+}
+#hero-portrait{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  opacity:calc(0.95 - var(--p) * 0.80);
+  filter:
+    grayscale(calc(var(--p) * 50%))
+    contrast(calc(1.04 + var(--p) * 0.08))
+    brightness(calc(0.94 - var(--p) * 0.20));
+  -webkit-mask-image:
+    linear-gradient(to top,transparent 0%,#000 16%,#000 94%,transparent 100%),
+    linear-gradient(to right,transparent 0%,#000 15%,#000 90%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to top,transparent 0%,#000 16%,#000 94%,transparent 100%),
+    linear-gradient(to right,transparent 0%,#000 15%,#000 90%,transparent 100%);
+  mask-composite:intersect;
+  will-change:opacity,filter;
+  transition:opacity .15s linear;
+}
+#hero-portrait.is-broken{display:none}
+.portrait-scrim{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(7,7,9,0.92) 0%,rgba(7,7,9,0.68) 40%,rgba(7,7,9,0.18) 72%,rgba(7,7,9,0.52) 100%),
+    linear-gradient(180deg,rgba(7,7,9,0.36) 0%,transparent 22%,transparent 70%,rgba(7,7,9,0.92) 100%);
+  pointer-events:none;
+}
+.portrait-scroll-veil{
+  position:absolute;
+  inset:0;
+  background:rgba(7,7,9,0.72);
+  opacity:var(--p);
+  pointer-events:none;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:900;
+  height:74px;
+  padding:0 clamp(20px,4vw,48px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  background:linear-gradient(180deg,rgba(7,7,9,0.86) 0%,transparent 100%);
+  border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;
+}
+nav.scrolled{
+  background:rgba(7,7,9,0.90);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom-color:rgba(225,29,46,0.22);
+}
+.scroll-progress{
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  height:2px;
+  width:0;
+  background:linear-gradient(90deg,var(--red-deep),var(--red),var(--red-bright));
+  box-shadow:0 0 10px rgba(225,29,46,0.65);
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.12rem;
+  font-weight:700;
+  text-decoration:none;
+  color:var(--text);
+  letter-spacing:-.02em;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.nav-logo-mark{
+  width:10px;
+  height:10px;
+  border-radius:2px;
+  background:var(--red);
+  box-shadow:0 0 12px rgba(225,29,46,0.8);
+}
+.nav-logo span{color:var(--red-bright)}
+.nav-links{
+  display:flex;
+  list-style:none;
+  gap:4px;
+  align-items:center;
+}
+.nav-links a{
+  color:var(--text-sec);
+  text-decoration:none;
+  font-size:.86rem;
+  font-weight:500;
+  padding:8px 13px;
+  border-radius:8px;
+  border:1px solid transparent;
+  transition:var(--transition);
+}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-links a.active{
+  color:var(--text);
+  background:var(--red-soft);
+  border-color:rgba(225,29,46,0.38);
+}
+.nav-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 16px;
+  border-radius:8px;
+  background:var(--red);
+  color:#fff;
+  font-size:.84rem;
+  font-weight:600;
+  text-decoration:none;
+  transition:var(--transition);
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--red-hover);box-shadow:var(--shadow-red);transform:translateY(-1px)}
+.nav-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--text);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+}
+
+/* MAIN LAYOUT */
+main{position:relative;z-index:2}
+.section{
+  max-width:1200px;
+  margin:0 auto;
+  padding:108px clamp(20px,4vw,44px);
+}
+.section-alt{
+  border-top:1px solid rgba(255,255,255,0.07);
+}
+.section-head{margin-bottom:48px}
+.section-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.74rem;
+  font-weight:500;
+  color:var(--red-bright);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.section-tag::before{
+  content:'';
+  width:22px;
+  height:1.5px;
+  background:var(--red);
+  display:inline-block;
+}
+.section-heading{
+  font-size:clamp(2rem,4vw,2.9rem);
+  font-weight:700;
+  letter-spacing:-.03em;
+  line-height:1.12;
+  color:var(--text);
+}
+.section-heading span{color:var(--red-bright)}
+.intro-text{
+  color:var(--text-sec);
+  line-height:1.7;
+  max-width:640px;
+  margin-top:14px;
+  font-size:.98rem;
+}
+
+/* LANDING PAGE / HERO */
+.hero{
+  min-height:100svh;
+  max-width:1200px;
+  margin:0 auto;
+  padding:clamp(100px,13vh,132px) clamp(20px,4vw,44px) 34px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:36px;
+  position:relative;
+}
+.hero-inner{
+  max-width:620px;
+  padding-top:clamp(16px,5vh,52px);
+  opacity:calc(1 - var(--p) * 1.25);
+  transform:translate3d(0,calc(var(--p) * -42px),0);
+  will-change:opacity,transform;
+}
+.hero-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(225,29,46,0.12);
+  border:1px solid rgba(225,29,46,0.34);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.74rem;
+  color:#ffd4d8;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:22px;
+  backdrop-filter:blur(8px);
+}
+.status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--red-bright);
+  box-shadow:0 0 10px var(--red-bright);
+  animation:pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.82)}
+}
+.hero-name{
+  font-size:clamp(3.1rem,6.8vw,5.4rem);
+  font-weight:700;
+  line-height:0.98;
+  letter-spacing:-.04em;
+  margin-bottom:16px;
+}
+.hero-name em{
+  font-style:normal;
+  color:var(--red);
+  text-shadow:0 0 38px rgba(225,29,46,0.35);
+}
+.hero-role{
+  font-size:clamp(1.06rem,2vw,1.3rem);
+  color:#e4e4ec;
+  font-weight:500;
+  margin-bottom:18px;
+}
+.hero-desc{
+  font-size:1rem;
+  color:var(--text-sec);
+  line-height:1.75;
+  max-width:530px;
+  margin-bottom:32px;
+}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* FLOATING HERO BADGE */
+.hero-float-badge{
+  position:absolute;
+  right:clamp(20px,4vw,44px);
+  bottom:136px;
+  padding:14px 18px;
+  border-radius:12px;
+  background:rgba(12,12,16,0.82);
+  border:1px solid rgba(225,29,46,0.36);
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-lg);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  opacity:calc(1 - var(--p) * 1.6);
+  transform:translate3d(0,calc(var(--p) * -28px),0);
+  pointer-events:none;
+}
+.badge-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.75rem;
+  font-weight:700;
+  color:var(--red-bright);
+  line-height:1;
+}
+.badge-meta{display:flex;flex-direction:column;gap:2px}
+.badge-label{font-size:.76rem;font-weight:600;color:var(--text);letter-spacing:.04em;text-transform:uppercase}
+.badge-sub{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted)}
+
+/* LANDING METRICS STRIP */
+.hero-bottom{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  flex-wrap:wrap;
+  opacity:calc(1 - var(--p) * 1.35);
+}
+.hero-metrics{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(120px,auto));
+  gap:clamp(18px,3.5vw,44px);
+}
+.hero-metric .m-val{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.25rem;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.1;
+}
+.hero-metric .m-val span{color:var(--red-bright)}
+.hero-metric .m-lbl{
+  font-size:.76rem;
+  color:var(--text-muted);
+  margin-top:4px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.scroll-cue{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--text-sec);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.74rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  transition:var(--transition);
+}
+.scroll-cue:hover{color:var(--red-bright)}
+.scroll-line{
+  width:38px;
+  height:1px;
+  background:var(--red);
+  position:relative;
+  overflow:hidden;
+}
+.scroll-line::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:#fff;
+  transform:translateX(-100%);
+  animation:scanLine 2s ease-in-out infinite;
+}
+@keyframes scanLine{50%{transform:translateX(0)}100%{transform:translateX(100%)}}
+
+/* BUTTONS */
+.btn-red,.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font-weight:600;
+  font-size:.92rem;
+  padding:13px 24px;
+  border-radius:10px;
+  text-decoration:none;
+  cursor:pointer;
+  transition:var(--transition);
+  border:1px solid transparent;
+}
+.btn-red{
+  background:linear-gradient(135deg,var(--red) 0%,#b81423 100%);
+  color:#fff;
+  box-shadow:0 6px 24px rgba(225,29,46,0.32);
+}
+.btn-red:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,var(--red-hover) 0%,var(--red) 100%);
+  box-shadow:0 12px 34px rgba(225,29,46,0.45);
+}
+.btn-outline{
+  background:rgba(16,16,21,0.7);
+  color:var(--text);
+  border-color:rgba(255,255,255,0.18);
+  backdrop-filter:blur(8px);
+}
+.btn-outline:hover{
+  border-color:var(--red-bright);
+  color:var(--red-bright);
+  transform:translateY(-2px);
+}
+.ico{width:17px;height:17px;flex-shrink:0}
+
+/* ABOUT */
+.about-page-grid{
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:44px;
+  align-items:start;
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-stat{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-top:2px solid var(--red);
+  border-radius:14px;
+  padding:26px 20px;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+}
+.about-stat:hover{border-color:var(--border-red);transform:translateY(-4px)}
+.about-stat .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:2.1rem;
+  color:var(--red-bright);
+  font-weight:700;
+  line-height:1;
+}
+.about-stat .lbl{font-size:.82rem;color:var(--text-sec);margin-top:8px}
+.about-panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:32px;
+  backdrop-filter:blur(12px);
+}
+.about-panel p{color:var(--text-sec);line-height:1.8;margin-bottom:16px;font-size:.98rem}
+.about-panel p strong{color:var(--text)}
+.about-panel h4{
+  font-family:'JetBrains Mono',monospace;
+  color:var(--red-bright);
+  font-size:.74rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin:24px 0 12px;
+}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.about-skill-pill{
+  padding:6px 13px;
+  border-radius:6px;
+  font-size:.8rem;
+  font-weight:500;
+  background:rgba(225,29,46,0.09);
+  border:1px solid rgba(225,29,46,0.28);
+  color:#ffd9dc;
+}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.skill-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:28px 24px;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+}
+.skill-card:hover{
+  border-color:var(--border-red);
+  transform:translateY(-5px);
+  box-shadow:0 18px 38px rgba(0,0,0,0.45);
+}
+.skill-icon{
+  width:46px;
+  height:46px;
+  border-radius:10px;
+  background:var(--red-soft);
+  border:1px solid rgba(225,29,46,0.34);
+  color:var(--red-bright);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+}
+.skill-icon svg{width:22px;height:22px}
+.skill-card h3{font-size:1.05rem;font-weight:600;margin-bottom:8px;color:var(--text)}
+.skill-card p{font-size:.88rem;color:var(--text-sec);line-height:1.6}
+.skill-bar-head{
+  display:flex;
+  justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  color:var(--text-muted);
+  margin-top:18px;
+  margin-bottom:6px;
+}
+.skill-bar-wrap{
+  background:rgba(255,255,255,0.08);
+  border-radius:999px;
+  height:5px;
+  overflow:hidden;
+}
+.skill-bar{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--red-deep),var(--red),var(--red-bright));
+  width:0;
+  transition:width 1.15s cubic-bezier(.22,1,.36,1);
+}
+
+/* EXPERIENCE & EDUCATION */
+.timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.timeline-col h3{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+  color:var(--red-bright);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.exp-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  border-radius:12px;
+  padding:22px 24px;
+  margin-bottom:16px;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+}
+.exp-card:hover{
+  transform:translateX(4px);
+  border-color:rgba(225,29,46,0.45);
+}
+.exp-card h4{font-size:1.05rem;font-weight:600;margin-bottom:5px;color:var(--text)}
+.exp-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.74rem;
+  color:var(--red-bright);
+  display:block;
+  margin-bottom:10px;
+}
+.exp-card p,.exp-card li{font-size:.89rem;color:var(--text-sec);line-height:1.65}
+.exp-card ul{padding-left:18px;margin-top:6px}
+
+/* PROJECTS — Crisp, Real High-Res Images */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;
+}
+.project-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+}
+.project-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--border-red);
+  box-shadow:0 22px 48px rgba(0,0,0,0.55);
+}
+.project-media{
+  position:relative;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#111116;
+  border-bottom:1px solid var(--border);
+}
+.project-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.project-card:hover .project-media img{transform:scale(1.05)}
+.project-index{
+  position:absolute;
+  top:12px;
+  left:12px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;
+  font-weight:700;
+  color:#fff;
+  background:rgba(7,7,9,0.82);
+  border:1px solid rgba(225,29,46,0.55);
+  padding:4px 9px;
+  border-radius:6px;
+  letter-spacing:.08em;
+}
+.project-body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column}
+.project-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  color:var(--red-bright);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.project-body h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;color:var(--text)}
+.project-body p{font-size:.9rem;color:var(--text-sec);line-height:1.65;flex:1;margin-bottom:18px}
+.project-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-top:14px;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.tech-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tech-tag{
+  font-size:.72rem;
+  background:rgba(255,255,255,0.06);
+  color:var(--text-sec);
+  padding:4px 9px;
+  border-radius:5px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.project-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--red-bright);
+  font-size:.84rem;
+  font-weight:600;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.project-link:hover{text-decoration:underline}
+
+/* FILTERS, GALLERY & ARTICLES */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pill{
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text-sec);
+  padding:8px 15px;
+  border-radius:8px;
+  font-size:.82rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.pill:hover{color:var(--text);border-color:rgba(225,29,46,0.45)}
+.pill.on{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  font-weight:600;
+}
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+  gap:20px;
+}
+.gal-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+}
+.gal-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--border-red);
+  box-shadow:0 18px 36px rgba(0,0,0,0.48);
+}
+.gal-card-img{
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#111116;
+  cursor:zoom-in;
+  border-bottom:1px solid var(--border);
+}
+.gal-card-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s ease;
+}
+.gal-card:hover .gal-card-img img{transform:scale(1.05)}
+.gal-card-foot{padding:16px 18px}
+.gal-card-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;
+  color:var(--red-bright);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:5px;
+}
+.gal-card-name{font-size:.96rem;font-weight:600;color:var(--text);display:block;margin-bottom:4px}
+.gal-card-desc{font-size:.83rem;color:var(--text-sec);line-height:1.55}
+
+.article-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:22px;
+}
+.article-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+}
+.article-card:hover{transform:translateY(-5px);border-color:var(--border-red)}
+.article-img{
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#111116;
+  border-bottom:1px solid var(--border);
+}
+.article-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.article-card:hover .article-img img{transform:scale(1.04)}
+.article-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.article-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--red-bright);
+}
+.article-meta span{color:var(--text-muted);margin-left:8px;text-transform:none;letter-spacing:0}
+.article-body h3{font-size:1.05rem;font-weight:600;line-height:1.35;color:var(--text)}
+.article-body p{
+  font-size:.87rem;
+  color:var(--text-sec);
+  line-height:1.6;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.read-more{margin-top:auto;padding-top:6px;font-size:.83rem;color:var(--red-bright);font-weight:600}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
+.contact-info > p{font-size:.98rem;color:var(--text-sec);line-height:1.75;margin-bottom:24px}
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:12px;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+}
+.contact-item:hover{border-color:var(--border-red);transform:translateX(4px)}
+.contact-icon{
+  width:42px;
+  height:42px;
+  border-radius:9px;
+  background:var(--red-soft);
+  border:1px solid rgba(225,29,46,0.34);
+  color:var(--red-bright);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.contact-icon svg{width:19px;height:19px}
+.contact-item h4{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  color:var(--text-muted);
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:2px;
+}
+.contact-item p,.contact-item a{font-size:.94rem;color:var(--text);text-decoration:none}
+.contact-item a:hover{color:var(--red-bright)}
+.form-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:30px;
+  backdrop-filter:blur(12px);
+}
+.form-title{font-size:1.35rem;font-weight:700;margin-bottom:18px;color:var(--text)}
+.form-area{display:flex;flex-direction:column;gap:15px}
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;
+  color:var(--text-sec);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.form-field input,.form-field textarea{
+  background:rgba(7,7,9,0.8);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:13px 15px;
+  color:var(--text);
+  font-size:.94rem;
+  outline:none;
+  transition:border-color .25s ease;
+  resize:none;
+}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--red-bright)}
+.form-field textarea{height:125px}
+
+/* FOOTER */
+footer{
+  position:relative;
+  z-index:2;
+  padding:42px 24px;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.08);
+  background:rgba(7,7,9,0.75);
+  backdrop-filter:blur(10px);
+}
+.footer-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:10px;
+}
+.footer-logo span{color:var(--red-bright)}
+footer p{font-size:.82rem;color:var(--text-muted);margin-bottom:4px}
+
+/* MODAL */
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:950;
+  background:rgba(4,4,6,0.84);
+  backdrop-filter:blur(10px);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-overlay.open{display:flex;animation:fadeIn .22s ease}
+.modal-panel{
+  background:var(--bg-elevated);
+  border:1px solid rgba(225,29,46,0.32);
+  border-radius:16px;
+  width:100%;
+  max-width:880px;
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+}
+.modal-titlebar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 22px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:rgba(12,12,16,0.96);
+  z-index:2;
+}
+.dots{display:flex;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%}
+.modal-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+  color:var(--text-sec);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.modal-close{
+  background:none;
+  border:none;
+  color:var(--text-sec);
+  font-size:1.6rem;
+  cursor:pointer;
+  line-height:1;
+}
+.modal-close:hover{color:var(--red-bright)}
+.modal-body{padding:26px}
+.modal-body h2{font-size:1.6rem;font-weight:700;margin-bottom:6px;letter-spacing:-.02em}
+.modal-body .sub{color:var(--red-bright);font-family:'JetBrains Mono',monospace;font-size:.76rem;margin-bottom:18px;letter-spacing:.08em;text-transform:uppercase}
+.modal-body p.desc{color:var(--text-sec);line-height:1.75;margin-bottom:18px;font-size:.95rem}
+.modal-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.modal-tab{
+  padding:7px 14px;
+  border-radius:7px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--text-sec);
+  font-size:.8rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.modal-tab.active{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+}
+.preview{
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  margin-bottom:20px;
+  background:#0a0a0d;
+}
+.preview-bar{
+  background:rgba(255,255,255,0.04);
+  padding:8px 14px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;
+  color:var(--text-muted);
+  border-bottom:1px solid var(--border);
+}
+.preview img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+}
+.preview iframe{
+  width:100%;
+  height:360px;
+  border:none;
+  display:block;
+  background:#fff;
+}
+.skill-preview{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  background:var(--red-soft);
+  color:var(--red-bright);
+}
+.skill-preview svg{width:48px;height:48px}
+.modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+/* LIGHTBOX */
+.al-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:960;
+  background:rgba(4,4,6,0.94);
+  backdrop-filter:blur(10px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  cursor:zoom-out;
+}
+.al-lightbox.open{display:flex;animation:fadeIn .2s ease}
+.al-lightbox img{
+  max-width:100%;
+  max-height:88vh;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  box-shadow:var(--shadow-lg);
+}
+.al-lb-close{
+  position:absolute;
+  top:20px;
+  right:24px;
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:2.2rem;
+  cursor:pointer;
+  line-height:1;
+}
+.al-lb-close:hover{color:var(--red-bright)}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:970;
+  background:var(--bg-elevated);
+  border:1px solid var(--border-red);
+  color:var(--text);
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:.88rem;
+  box-shadow:var(--shadow-lg);
+  opacity:0;
+  transform:translateY(16px);
+  transition:all .28s ease;
+  pointer-events:none;
+}
+.toast.show{opacity:1;transform:none}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:960px){
+  .nav-cta{display:none}
+  .nav-toggle{display:inline-flex}
+  .nav-links{
+    position:fixed;
+    top:74px;
+    left:16px;
+    right:16px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    padding:12px;
+    border-radius:12px;
+    background:rgba(10,10,14,0.97);
+    border:1px solid rgba(225,29,46,0.28);
+    box-shadow:var(--shadow-lg);
+    backdrop-filter:blur(20px);
+    opacity:0;
+    transform:translateY(-10px);
+    pointer-events:none;
+    transition:var(--transition);
+  }
+  .nav-links.open{opacity:1;transform:none;pointer-events:auto}
+  .nav-links a{padding:11px 14px;font-size:.92rem}
+
+  /* Mobile Portrait: centered half-body lower frame -> fades softly into background on scroll */
+  .portrait-glow{
+    right:auto;
+    left:50%;
+    transform:translateX(-50%);
+    width:95vw;
+    height:56vh;
+    bottom:0;
+  }
+  .portrait-frame{
+    right:auto;
+    left:50%;
+    width:min(92vw,420px);
+    height:58vh;
+    transform:translate3d(-50%,calc(var(--p) * -4vh),0) scale(calc(1 + var(--p) * 0.08));
+  }
+  #hero-portrait{
+    opacity:calc(0.88 - var(--p) * 0.78);
+    -webkit-mask-image:
+      linear-gradient(to top,transparent 0%,#000 18%,#000 84%,transparent 100%),
+      linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%);
+    mask-image:
+      linear-gradient(to top,transparent 0%,#000 18%,#000 84%,transparent 100%),
+      linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  }
+  .portrait-scrim{
+    background:
+      linear-gradient(180deg,rgba(7,7,9,0.94) 0%,rgba(7,7,9,0.78) 38%,rgba(7,7,9,0.22) 68%,rgba(7,7,9,0.92) 100%);
+  }
+  .hero{
+    padding-top:98px;
+    padding-bottom:28px;
+  }
+  .hero-inner{padding-top:12px}
+  .hero-float-badge{display:none}
+  .hero-metrics{grid-template-columns:repeat(2,minmax(120px,1fr));width:100%}
+  .about-page-grid,.timeline-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:600px){
+  .section{padding:76px 18px}
+  .hero-name{font-size:2.75rem}
+  .about-grid,.projects-grid,.gal-grid,.article-grid{grid-template-columns:1fr}
+  .about-panel,.form-card{padding:22px}
+  .modal-body{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .portrait-frame{transform:none!important}
+  .hero-inner{transform:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+<div class="bg-ambient"></div>
+<div class="grid-lines"></div>
+
+<!-- FIXED HALF-BODY PORTRAIT: Clear on Landing Page -> Transparent Background on Scroll -->
+<div class="portrait-backdrop" id="portrait-backdrop" aria-hidden="true">
+  <div class="portrait-glow"></div>
+  <div class="portrait-frame">
+    <img
+      id="hero-portrait"
+      src="https://www.image2url.com/r2/default/images/1797975676507-7dce004a-422d-4f59-ae8a-7d294f3ce1f7.jpg"
+      alt="Gimbert B. Ludovice"
+      loading="eager"
+      decoding="async"
+    >
+  </div>
+  <div class="portrait-scrim"></div>
+  <div class="portrait-scroll-veil"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">
+    <span class="nav-logo-mark" aria-hidden="true"></span>
+    Gimbert<span>.dev</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    Let's Talk
+  </a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="scroll-progress" id="scroll-progress"></div>
+</nav>
+
+<main>
+  <!-- LANDING PAGE / HERO -->
+  <section id="home" class="hero">
+    <div class="hero-inner" id="hero-inner">
+      <div class="hero-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        BSIT Student &bull; Mobile &amp; Web Developer
+      </div>
+      <h1 class="hero-name">Gimbert<br><em>Ludovice</em></h1>
+      <p class="hero-role">Mobile &amp; Website Development Specialist</p>
+      <p class="hero-desc">Detail-oriented BSIT student at Trimex Colleges building clean, responsive, and accessible web experiences using HTML5, CSS3, and JavaScript—backed by hands-on experience in operations and document management.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-red">
+          View Projects
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#about" class="btn-outline">About Me</a>
+        <a href="https://github.com/gimbertludovice-sketch" target="_blank" rel="noreferrer" class="btn-outline">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-float-badge" aria-hidden="true">
+      <div class="badge-num" id="live-count">3</div>
+      <div class="badge-meta">
+        <span class="badge-label">Live Projects</span>
+        <span class="badge-sub">Biñan, Laguna</span>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <div class="m-val">4<span>+</span></div>
+          <div class="m-lbl">Deployed Sites</div>
+        </div>
+        <div class="hero-metric">
+          <div class="m-val">3rd<span> Yr</span></div>
+          <div class="m-lbl">BSIT Trimex</div>
+        </div>
+        <div class="hero-metric">
+          <div class="m-val">2</div>
+          <div class="m-lbl">Industry Roles</div>
+        </div>
+        <div class="hero-metric">
+          <div class="m-val">2026</div>
+          <div class="m-lbl">Portfolio Edition</div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-cue">
+        <span class="scroll-line" aria-hidden="true"></span>
+        Scroll to explore
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section-alt">
+    <div class="section-head reveal">
+      <p class="section-tag">Get To Know Me</p>
+      <h2 class="section-heading">About <span>Gimbert</span></h2>
+    </div>
+    <div class="about-page-grid">
+      <div class="about-grid reveal">
+        <div class="about-stat"><div class="num">3rd</div><div class="lbl">Year Level</div></div>
+        <div class="about-stat"><div class="num">4+</div><div class="lbl">Projects Live</div></div>
+        <div class="about-stat"><div class="num">2025</div><div class="lbl">Started BSIT</div></div>
+        <div class="about-stat"><div class="num">BSIT</div><div class="lbl">Degree Program</div></div>
+      </div>
+      <div class="about-panel reveal">
+        <p>Gimbert B. Ludovice is a driven Bachelor of Science in Information Technology student at <strong>Trimex Colleges</strong> (Biñan, Laguna), specializing in Mobile and Website Development. Focused on clean code architecture, responsive design, and accessible interfaces.</p>
+        <p>Currently strengthening fundamentals in HTML5, CSS3 spatial layouts, JavaScript, and GitHub Pages workflows—while bringing workplace discipline gained from manufacturing operations and office document management.</p>
+        <h4>Tech &amp; Tools</h4>
+        <div class="pills">
+          <span class="about-skill-pill">HTML5</span>
+          <span class="about-skill-pill">CSS3</span>
+          <span class="about-skill-pill">JavaScript (Basics)</span>
+          <span class="about-skill-pill">Flexbox &amp; Grid</span>
+          <span class="about-skill-pill">Responsive Design</span>
+          <span class="about-skill-pill">GitHub Pages</span>
+          <span class="about-skill-pill">UI/UX Principles</span>
+          <span class="about-skill-pill">WPS / MS Office</span>
+          <span class="about-skill-pill">MS Teams</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section section-alt">
+    <div class="section-head reveal">
+      <p class="section-tag">Technical Arsenal</p>
+      <h2 class="section-heading">What I <span>Build With</span></h2>
+    </div>
+    <div class="skills-grid" id="skills-grid"></div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section id="experience" class="section section-alt">
+    <div class="section-head reveal">
+      <p class="section-tag">Background</p>
+      <h2 class="section-heading">Experience &amp; <span>Education</span></h2>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col reveal">
+        <h3>Work Experience</h3>
+        <div class="exp-card">
+          <h4>Material Handler (MH)</h4>
+          <span class="exp-meta">Amkor Technology Philippines P3/P4 &bull; Dec 2025 – Nov 2026</span>
+          <ul>
+            <li>Managed material flow and ensured timely delivery to production lines.</li>
+            <li>Maintained accurate tracking, labeling, and handling of inventory items.</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <h4>Machine / Testing Operator</h4>
+          <span class="exp-meta">Fujitsu Die-Tech Corporation of the Philippines &bull; Dec 2024 – May 2025</span>
+          <ul>
+            <li>Operated and monitored testing equipment following quality and safety standards.</li>
+            <li>Assisted in identifying issues early and maintaining consistent output.</li>
+          </ul>
+        </div>
+        <h3 style="margin-top:28px">Training Attended</h3>
+        <div class="exp-card">
+          <h4>Document Management System</h4>
+          <span class="exp-meta">Motorcentral (Office) &bull; 2 Months &amp; 6 Days</span>
+          <p>Excel records, Branch/Plate Transmittals, Registration Transmittals, Return Plate &amp; ORCR Forms.</p>
+        </div>
+        <div class="exp-card">
+          <h4>Jobstart Program – Life Skills Training</h4>
+          <span class="exp-meta">PESO Biñan &bull; Aug 12 – 23, 2024 (10 Days)</span>
+          <p>Focused on workplace readiness, communication, and professionalism.</p>
+        </div>
+      </div>
+
+      <div class="timeline-col reveal">
+        <h3>Education</h3>
+        <div class="exp-card">
+          <h4>Trimex Colleges</h4>
+          <span class="exp-meta">Barangay Poblacion, City of Biñan, Laguna &bull; 2025 – Present</span>
+          <p>Bachelor of Science in Information Technology — Specialization in Mobile and Website Development</p>
+        </div>
+        <div class="exp-card">
+          <h4>Biñan Integrated National High School</h4>
+          <span class="exp-meta">Sto. Domingo, Biñan, Laguna &bull; 2023 – 2024</span>
+          <p>Senior High School (SHS) — Humanities and Social Sciences (HUMSS)</p>
+        </div>
+        <div class="exp-card">
+          <h4>Biñan Secondary School Applied Academics</h4>
+          <span class="exp-meta">Sto. Tomas, Biñan, Laguna &bull; 2021 – 2022</span>
+          <p>Junior High School (JHS)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section section-alt">
+    <div class="section-head reveal">
+      <p class="section-tag">Featured Work</p>
+      <h2 class="section-heading">Projects &amp; <span>Deployments</span></h2>
+      <p class="intro-text">Click any project card to view its sharp preview image, launch the interactive live site inside the viewer, or open the deployment directly.</p>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section section-alt">
+    <div class="section-head reveal">
+      <p class="section-tag">Visual Showcase</p>
+      <h2 class="section-heading">Project &amp; Activity <span>Gallery</span></h2>
+      <p class="intro-text">Visual highlights of my web builds, school activities, and training milestones. Click any photo to inspect it full screen.</p>
+    </div>
+    <div class="filters reveal" id="gal-filters"></div>
+    <div class="gal-grid" id="gal-grid"></div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="articles" class="section section-alt">
+    <div class="section-head reveal">
+      <p class="section-tag">Articles</p>
+      <h2 class="section-heading">Notes from the <span>build process</span></h2>
+      <p class="intro-text">Ideas on web development, thoughtful design, and the small details that make digital experiences feel human.</p>
+    </div>
+    <div class="filters reveal" id="art-filters"></div>
+    <div class="article-grid" id="art-grid"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section section-alt">
+    <div class="section-head reveal">
+      <p class="section-tag">Get In Touch</p>
+      <h2 class="section-heading">Let's <span>Connect</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>I'm a BSIT student actively building my portfolio and always open to collaboration, feedback, or opportunities in web and mobile development.</p>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div><h4>Email</h4><a href="mailto:ludovicegimbert06@gmail.com">ludovicegimbert06@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div><h4>Phone</h4><a href="tel:+639543618684">+63 954 361 8684</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div><h4>Location</h4><p>Malamig, City of Biñan, Laguna</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div><h4>GitHub</h4><a href="https://github.com/gimbertludovice-sketch" target="_blank" rel="noreferrer">gimbertludovice-sketch</a></div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <h3 class="form-title">Send a Message</h3>
+        <form class="form-area" id="contact-form">
+          <div class="form-field">
+            <label for="f-name">Your Name</label>
+            <input type="text" id="f-name" name="name" placeholder="e.g. Juan Dela Cruz" required>
+          </div>
+          <div class="form-field">
+            <label for="f-subject">Subject</label>
+            <input type="text" id="f-subject" name="subject" placeholder="What would you like to discuss?" required>
+          </div>
+          <div class="form-field">
+            <label for="f-msg">Message</label>
+            <textarea id="f-msg" name="message" placeholder="Hi Gimbert, I'd like to collaborate on..." required></textarea>
+          </div>
+          <button type="submit" class="btn-red" style="align-self:flex-start">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Open Email App
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Gimbert<span>.dev</span></div>
+  <p>&copy; 2026 Gimbert B. Ludovice &mdash; All rights reserved.</p>
+  <p>BSIT &bull; Mobile &amp; Website Development &bull; Trimex Colleges</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-panel">
+    <div class="modal-titlebar">
+      <div class="dots">
+        <span class="dot" style="background:#e11d2e"></span>
+        <span class="dot" style="background:#52525b"></span>
+        <span class="dot" style="background:#27272a"></span>
+      </div>
+      <span class="modal-title" id="modal-title"></span>
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="al-lightbox" id="al-lightbox">
+  <button class="al-lb-close" id="al-lb-close" aria-label="Close">&times;</button>
+  <img id="al-lb-img" alt="">
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- SVG ICONS ---------- */
+const icons = {
+  code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+  git: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>`
+};
+
+/* ---------- DATA ---------- */
+const projects = [
+  {
+    num: "01",
+    title: "IT Portfolio Workspace",
+    tag: "Web Project 01",
+    img: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&auto=format&fit=crop&q=90",
+    desc: "A responsive web ecosystem with clean markup structures outlining profiles and student activities.",
+    tech: ["HTML5", "CSS3"],
+    url: "https://gimbertludovice-sketch.github.io/gimbert-it-portfolio/"
+  },
+  {
+    num: "02",
+    title: "Web System UI/UX Restaurant",
+    tag: "Web Project 02",
+    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&auto=format&fit=crop&q=90",
+    desc: "An interactive platform exploring structural layout manipulation and complex interface deployments.",
+    tech: ["UI Design", "CSS Grid", "Restaurant"],
+    url: "https://gimbertludovice-sketch.github.io/Restaurant/"
+  },
+  {
+    num: "03",
+    title: "Personal Web Blog Space",
+    tag: "Web Project 03",
+    img: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&auto=format&fit=crop&q=90",
+    desc: "A clean web workspace with stylized components to display articles, images, and content feeds.",
+    tech: ["Blog", "Content"],
+    url: "https://gimbertludovice-sketch.github.io/MyVlog/"
+  }
+];
+
+const skills = [
+  {
+    title: "HTML5 & CSS3", icon: icons.code, level: 82,
+    short: "Semantic markup, CSS Grid, Flexbox, 3D transforms, and responsive layout engineering.",
+    long: "Proficient in writing semantic HTML5 markup that is accessible, structured, and SEO-conscious. CSS3 skills include Flexbox, Grid layout, 3D transforms, custom properties, keyframe animations, and responsive design with media queries.",
+    tags: ["Semantic HTML5", "CSS Grid", "Flexbox", "3D CSS Transforms", "CSS Animations", "Media Queries"]
+  },
+  {
+    title: "JavaScript (Basics)", icon: icons.bolt, level: 60,
+    short: "DOM manipulation, event handling, dynamic rendering, and basic interactive web features.",
+    long: "Building interactive web pages using vanilla JavaScript fundamentals such as event listeners, dynamic content rendering, modals, filters, and form handling.",
+    tags: ["DOM Manipulation", "Events", "Arrays & Objects", "Dynamic UI"]
+  },
+  {
+    title: "UI/UX & Mobile Concepts", icon: icons.phone, level: 75,
+    short: "Mobile-first layouts, spatial animation layers, visual hierarchy, and accessibility.",
+    long: "Designing clean, touch-friendly interfaces with modern CSS systems and responsive layouts that adapt smoothly across phones, tablets, and desktops.",
+    tags: ["Mobile-First Design", "Responsive Layouts", "Visual Hierarchy", "Accessibility (a11y)"]
+  },
+  {
+    title: "Git, GitHub & Office", icon: icons.git, level: 72,
+    short: "GitHub Pages deployments, document management, and WPS / MS Office productivity tools.",
+    long: "Managing web projects and deployments using Git and GitHub Pages, combined with hands-on experience in Excel, Word, PowerPoint, PDF, and MS Teams for document tracking.",
+    tags: ["Git CLI", "GitHub Pages", "WPS / MS Office", "MS Teams", "Document Management"]
+  }
+];
+
+const posts = [
+  {
+    id: 101, tag: "Web Dev", date: "June 27, 2026", title: "Building Accessible UI Systems in 2026",
+    excerpt: "Accessibility shouldn't be an afterthought. This deep dive details how we can leverage modern native HTML elements and CSS properties to build smooth components without code bloat.",
+    img: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1000&auto=format&fit=crop&q=90"
+  },
+  {
+    id: 102, tag: "Design", date: "July 01, 2026", title: "The Art of Analog Thinking in a Digital World",
+    excerpt: "Sometimes screens create a barrier between your mind and your best ideas. Here is why I switched back to a physical paper journal for daily brainstorming sessions.",
+    img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&auto=format&fit=crop&q=90"
+  },
+  {
+    id: 103, tag: "Productivity", date: "May 13, 2026", title: "Optimizing Your Mobile Code Sandboxes",
+    excerpt: "Testing mobile viewports directly inside cloud compilation pipelines requires crisp setups. We break down standard responsive grid system architectures.",
+    img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1000&auto=format&fit=crop&q=90"
+  },
+  {
+    id: 104, tag: "TypeScript", date: "June 5, 2026", title: "TypeScript Dominance in Edge Runtime Environments",
+    excerpt: "Edge runtimes like Cloudflare Workers, Bun, and Deno create a TypeScript ecosystem for local-first development with zero-configuration deployment.",
+    img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1000&auto=format&fit=crop&q=90"
+  },
+  {
+    id: 105, tag: "CSS Systems", date: "June 15, 2026", title: "Declarative Design Systems with Native CSS",
+    excerpt: "Modern CSS container queries, CSS hooks, and anchor positioning reduce JavaScript complexity, with zero code bloat and platform-native components.",
+    img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1000&auto=format&fit=crop&q=90"
+  },
+  {
+    id: 106, tag: "WebAssembly", date: "June 10, 2026", title: "WebAssembly for Universal Mobile/Web Sandboxing",
+    excerpt: "The boundary between native and web apps dissolves. Write once in Rust or Go, run everywhere with strong memory safety and fast performance.",
+    img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1000&auto=format&fit=crop&q=90"
+  }
+];
+
+const galleryItems = [
+  {
+    tag: "Projects", title: "IT Portfolio Workspace",
+    desc: "Initial portfolio layout and responsive navigation built with HTML5 and CSS3.",
+    img: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&auto=format&fit=crop&q=90"
+  },
+  {
+    tag: "Projects", title: "Restaurant UI/UX Layout",
+    desc: "Structured CSS Grid layout exploring menu cards and interactive sections.",
+    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&auto=format&fit=crop&q=90"
+  },
+  {
+    tag: "Projects", title: "Personal Web Blog Space",
+    desc: "Minimal content feed designed for readability on mobile and desktop screens.",
+    img: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&auto=format&fit=crop&q=90"
+  },
+  {
+    tag: "Activities", title: "BSIT Coding Practice",
+    desc: "Hands-on practice with semantic HTML, Flexbox, and JavaScript DOM basics.",
+    img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=90"
+  }
+];
+
+const topics = ["All", ...new Set(posts.map(p => p.tag))];
+let activeTopic = "All";
+const galCategories = ["All", ...new Set(galleryItems.map(g => g.tag))];
+let activeGalCat = "All";
+
+/* ---------- HELPERS ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 3500);
+}
+
+/* ---------- SCROLL EFFECT: PORTRAIT FADES TO BACKGROUND ---------- */
+let scrollTicking = false;
+function updateScrollEffects() {
+  const y = window.scrollY || window.pageYOffset;
+  const maxHeroScroll = Math.max(window.innerHeight * 0.85, 420);
+  const progress = Math.min(Math.max(y / maxHeroScroll, 0), 1);
+
+  document.documentElement.style.setProperty("--p", progress.toFixed(4));
+  $("#navbar").classList.toggle("scrolled", y > 36);
+
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pagePct = docHeight > 0 ? Math.min((y / docHeight) * 100, 100) : 0;
+  $("#scroll-progress").style.width = pagePct + "%";
+  scrollTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(updateScrollEffects);
+    scrollTicking = true;
+  }
+}, { passive: true });
+window.addEventListener("resize", updateScrollEffects, { passive: true });
+
+/* ---------- RENDER FUNCTIONS ---------- */
+function renderSkills() {
+  $("#skills-grid").innerHTML = skills.map((s, i) => `
+    <div class="skill-card reveal" data-skill="${i}" tabindex="0" role="button" aria-label="View ${esc(s.title)} details">
+      <div class="skill-icon">${s.icon}</div>
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.short)}</p>
+      <div class="skill-bar-head"><span>Proficiency</span><span>${s.level}%</span></div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="${s.level}"></div></div>
+    </div>`).join("");
+}
+
+function renderProjects() {
+  $("#projects-grid").innerHTML = projects.map((p, i) => `
+    <article class="project-card reveal" data-project="${i}" tabindex="0" role="button" aria-label="Preview ${esc(p.title)}">
+      <div class="project-media">
+        <img src="${esc(p.img)}" alt="${esc(p.title)} preview" loading="lazy" decoding="async">
+        <span class="project-index">${esc(p.num)}</span>
+      </div>
+      <div class="project-body">
+        <p class="project-tag">${esc(p.tag)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="project-footer">
+          <div class="tech-tags">${p.tech.map(t => `<span class="tech-tag">${esc(t)}</span>`).join("")}</div>
+          <a href="${esc(p.url)}" target="_blank" rel="noreferrer" class="project-link">Live &rarr;</a>
+        </div>
+      </div>
+    </article>`).join("");
+  $("#live-count").textContent = String(projects.length).padStart(2, "0");
+}
+
+function renderGallery() {
+  const list = activeGalCat === "All" ? galleryItems : galleryItems.filter(g => g.tag === activeGalCat);
+  $("#gal-filters").innerHTML = galCategories.map(c =>
+    `<button class="pill ${c === activeGalCat ? "on" : ""}" data-galcat="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+  $("#gal-grid").innerHTML = list.map(g => `
+    <figure class="gal-card">
+      <div class="gal-card-img" data-gimg="${esc(g.img)}" data-galt="${esc(g.title)}" tabindex="0" role="button" aria-label="View ${esc(g.title)} full screen">
+        <img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy" decoding="async">
+      </div>
+      <figcaption class="gal-card-foot">
+        <span class="gal-card-tag">${esc(g.tag)}</span>
+        <span class="gal-card-name">${esc(g.title)}</span>
+        <span class="gal-card-desc">${esc(g.desc)}</span>
+      </figcaption>
+    </figure>`).join("");
+  $$(".pill[data-galcat]").forEach(b => {
+    b.onclick = () => { activeGalCat = b.dataset.galcat; renderGallery(); };
+  });
+}
+
+function renderArticles() {
+  const list = activeTopic === "All" ? posts : posts.filter(p => p.tag === activeTopic);
+  $("#art-filters").innerHTML = topics.map(t =>
+    `<button class="pill ${t === activeTopic ? "on" : ""}" data-topic="${esc(t)}">${esc(t)}</button>`
+  ).join("");
+  $("#art-grid").innerHTML = list.map(p => `
+    <article class="article-card" data-post="${p.id}" tabindex="0" role="button" aria-label="Read ${esc(p.title)}">
+      <div class="article-img"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" decoding="async"></div>
+      <div class="article-body">
+        <div class="article-meta">${esc(p.tag)}<span>${esc(p.date)}</span></div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.excerpt)}</p>
+        <span class="read-more">Read article &rarr;</span>
+      </div>
+    </article>`).join("");
+  $$(".pill[data-topic]").forEach(b => {
+    b.onclick = () => { activeTopic = b.dataset.topic; renderArticles(); };
+  });
+}
+
+/* ---------- MODALS & LIGHTBOX ---------- */
+let lastFocusedEl = null;
+
+function openModal(title, html) {
+  lastFocusedEl = document.activeElement;
+  $("#modal-title").textContent = title;
+  $("#modal-body").innerHTML = html;
+  $("#modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#modal-close").focus();
+}
+
+function closeModal() {
+  if (!$("#modal").classList.contains("open")) return;
+  $("#modal").classList.remove("open");
+  $("#modal-body").innerHTML = "";
+  document.body.style.overflow = "";
+  if (lastFocusedEl) lastFocusedEl.focus();
+}
+
+function openProject(i) {
+  const p = projects[i];
+  openModal(p.title, `
+    <h2>${esc(p.title)}</h2>
+    <div class="sub">${esc(p.tag)}</div>
+    <div class="modal-tabs" role="tablist">
+      <button class="modal-tab active" data-ptab="img" role="tab" aria-selected="true">HD Preview Image</button>
+      <button class="modal-tab" data-ptab="live" role="tab" aria-selected="false">Live Interactive Site</button>
+    </div>
+    <div class="preview" id="proj-preview-box">
+      <div class="preview-bar">${esc(p.url)}</div>
+      <img id="proj-img-view" src="${esc(p.img)}" alt="${esc(p.title)}">
+      <iframe id="proj-live-view" title="${esc(p.title)}" style="display:none"></iframe>
+    </div>
+    <p class="desc">${esc(p.desc)}</p>
+    <div class="tech-tags" style="margin-bottom:20px">${p.tech.map(t => `<span class="tech-tag">${esc(t)}</span>`).join("")}</div>
+    <div class="modal-actions">
+      <a href="${esc(p.url)}" target="_blank" rel="noreferrer" class="btn-red">Open Live Site &rarr;</a>
+      <button class="btn-outline" data-close>&larr; Back</button>
+    </div>`);
+
+  const imgView = $("#proj-img-view");
+  const liveView = $("#proj-live-view");
+  $$(".modal-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      $$(".modal-tab").forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      if (tab.dataset.ptab === "live") {
+        imgView.style.display = "none";
+        if (!liveView.src) liveView.src = p.url;
+        liveView.style.display = "block";
+      } else {
+        liveView.style.display = "none";
+        imgView.style.display = "block";
+      }
+    });
+  });
+}
+
+function openSkill(i) {
+  const s = skills[i];
+  openModal(s.title, `
+    <h2>${esc(s.title)}</h2>
+    <div class="sub">Proficiency: ${s.level}%</div>
+    <div class="preview skill-preview">${s.icon}</div>
+    <p class="desc">${esc(s.long)}</p>
+    <div class="pills" style="margin-bottom:22px">${s.tags.map(t => `<span class="about-skill-pill">${esc(t)}</span>`).join("")}</div>
+    <button class="btn-outline" data-close>&larr; Close</button>`);
+}
+
+function openArticleModal(id) {
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+  openModal(p.tag + " — " + p.date, `
+    <div class="preview"><img src="${esc(p.img)}" alt="${esc(p.title)}"></div>
+    <h2>${esc(p.title)}</h2>
+    <div class="sub">${esc(p.tag)} &bull; ${esc(p.date)}</div>
+    <p class="desc">${esc(p.excerpt)}</p>
+    <p class="desc" style="color:var(--text-muted)">Reflections and experiments from my journey learning mobile and web development at Trimex Colleges.</p>
+    <button class="btn-outline" data-close>&larr; Close</button>`);
+}
+
+function openLightbox(src, alt) {
+  $("#al-lb-img").src = src;
+  $("#al-lb-img").alt = alt || "";
+  $("#al-lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  if (!$("#al-lightbox").classList.contains("open")) return;
+  $("#al-lightbox").classList.remove("open");
+  $("#al-lb-img").src = "";
+  document.body.style.overflow = "";
+}
+
+/* ---------- MOBILE NAV ---------- */
+function closeMobileNav() {
+  $("#nav-links").classList.remove("open");
+  $("#nav-toggle").setAttribute("aria-expanded", "false");
+}
+
+/* ---------- SCROLL REVEAL & ACTIVE NAV ---------- */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("visible");
+      $$(".skill-bar", e.target).forEach(b => { b.style.width = b.dataset.w + "%"; });
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      $$(".nav-links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    }
+  });
+}, { rootMargin: "-40% 0px -50% 0px" });
+
+/* ---------- CONTACT FORM ---------- */
+function submitContact(e) {
+  e.preventDefault();
+  const name = $("#f-name").value.trim();
+  const subject = $("#f-subject").value.trim();
+  const msg = $("#f-msg").value.trim();
+  const body = encodeURIComponent(`Name: ${name}\r\n\r\n${msg}`);
+  window.location.href = `mailto:ludovicegimbert06@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+  toast("Opening your email app...");
+}
+
+/* ---------- KEYBOARD ACTIVATION HELPER ---------- */
+function bindKeyboardActivate(container, selector, handler) {
+  container.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("a")) return;
+    const el = e.target.closest(selector);
+    if (!el) return;
+    e.preventDefault();
+    handler(el);
+  });
+}
+
+/* ---------- INIT ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const heroPortrait = $("#hero-portrait");
+  heroPortrait.addEventListener("error", () => {
+    heroPortrait.classList.add("is-broken");
+  });
+
+  renderSkills();
+  renderProjects();
+  renderGallery();
+  renderArticles();
+  updateScrollEffects();
+
+  $$(".reveal").forEach(el => revealObserver.observe(el));
+  $$("main > section").forEach(sec => sectionObserver.observe(sec));
+
+  const skillsGrid = $("#skills-grid");
+  skillsGrid.addEventListener("click", e => {
+    const c = e.target.closest("[data-skill]");
+    if (c) openSkill(+c.dataset.skill);
+  });
+  bindKeyboardActivate(skillsGrid, "[data-skill]", c => openSkill(+c.dataset.skill));
+
+  const projectsGrid = $("#projects-grid");
+  projectsGrid.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const c = e.target.closest("[data-project]");
+    if (c) openProject(+c.dataset.project);
+  });
+  bindKeyboardActivate(projectsGrid, "[data-project]", c => openProject(+c.dataset.project));
+
+  const artGrid = $("#art-grid");
+  artGrid.addEventListener("click", e => {
+    const c = e.target.closest("[data-post]");
+    if (c) openArticleModal(+c.dataset.post);
+  });
+  bindKeyboardActivate(artGrid, "[data-post]", c => openArticleModal(+c.dataset.post));
+
+  const galGrid = $("#gal-grid");
+  galGrid.addEventListener("click", e => {
+    const item = e.target.closest("[data-gimg]");
+    if (item) openLightbox(item.dataset.gimg, item.dataset.galt);
+  });
+  bindKeyboardActivate(galGrid, "[data-gimg]", item => openLightbox(item.dataset.gimg, item.dataset.galt));
+
+  $("#nav-toggle").addEventListener("click", () => {
+    const open = $("#nav-links").classList.toggle("open");
+    $("#nav-toggle").setAttribute("aria-expanded", String(open));
+  });
+  $("#nav-links").addEventListener("click", e => {
+    if (e.target.closest("a")) closeMobileNav();
+  });
+
+  $("#modal-close").addEventListener("click", closeModal);
+  $("#modal").addEventListener("click", e => {
+    if (e.target.id === "modal" || e.target.hasAttribute("data-close")) closeModal();
+  });
+  $("#al-lightbox").addEventListener("click", closeLightbox);
+  $("#al-lb-close").addEventListener("click", e => { e.stopPropagation(); closeLightbox(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      closeModal();
+      closeLightbox();
+      closeMobileNav();
+    }
+  });
+
+  $("#contact-form").addEventListener("submit", submitContact);
+});
+</script>
+</body>
+</html>
